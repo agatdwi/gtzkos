@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="gtz kost, sistem operasional untuk mengelola kamar, penghuni, tagihan, pembayaran, dan laporan keuangan.">
+  <title>gtz kost</title>
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head>
+<body>
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-mark"><img src="assets/logo.png" alt=""></div>
+    <div class="boot-text">Memuat sistem operasional kos...</div>
+  </div>
+
+  <section id="login-screen" class="login-screen hidden" aria-label="Halaman masuk">
+    <form id="login-form" class="login-card" autocomplete="on">
+      <div class="login-card-head">
+        <div class="brand">
+          <span class="brand-mark"><img src="assets/logo.png" alt=""></span>
+          <span class="brand-text"><strong id="login-property-name">gtz kost</strong><small>Sistem Operasional Kos</small></span>
+        </div>
+        <h2>Masuk ke sistem</h2>
+        <p>Gunakan akun staf yang sudah terdaftar.</p>
+      </div>
+      <label class="field">
+        <span>Email</span>
+        <input id="login-email" type="email" name="email" required placeholder="nama@kos.id" autocomplete="username">
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="login-password" type="password" name="password" required placeholder="Masukkan password" autocomplete="current-password">
+      </label>
+      <div id="login-error" class="form-error hidden"></div>
+      <button id="login-submit" class="btn btn-primary btn-block" type="submit">Masuk</button>
+      <div class="demo-accounts">
+        <div class="demo-title">Akun demo</div>
+        <p class="demo-hint">Klik peran untuk mengisi email dan password otomatis.</p>
+        <button type="button" class="demo-account" data-email="owner@kos.id" data-password="owner123"><strong>Owner (AgatZ)</strong><span>owner@kos.id</span><em>owner123</em></button>
+        <button type="button" class="demo-account" data-email="manager@kos.id" data-password="manager123"><strong>Manager</strong><span>manager@kos.id</span><em>manager123</em></button>
+        <button type="button" class="demo-account" data-email="resepsionis@kos.id" data-password="reception123"><strong>Receptionist</strong><span>resepsionis@kos.id</span><em>reception123</em></button>
+        <button type="button" class="demo-account" data-email="kasir@kos.id" data-password="cashier123"><strong>Cashier</strong><span>kasir@kos.id</span><em>cashier123</em></button>
+        <button type="button" class="demo-account" data-email="staf@kos.id" data-password="staff123"><strong>Operational Staff</strong><span>staf@kos.id</span><em>staff123</em></button>
+      </div>
+    </form>
+  </section>
+
+  <div id="app" class="app hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand brand-light sidebar-brand">
+        <span class="brand-mark"><img src="assets/logo.png" alt=""></span>
+        <span class="brand-text"><strong id="property-name">gtz kost</strong><small>Sistem Operasional</small></span>
+      </div>
+      <nav id="nav" class="nav" aria-label="Navigasi utama"></nav>
+      <div class="sidebar-foot">
+        <div class="sidebar-user">
+          <span class="avatar" id="sidebar-avatar">AZ</span>
+          <span class="sidebar-user-text"><strong id="sidebar-user-name">AgatZ</strong><small id="sidebar-user-role">Owner</small></span>
+        </div>
+        <div class="sidebar-foot-card">
+          <span class="dot is-checking" id="storage-dot" role="img" aria-label="Status koneksi: memeriksa"></span>
+          <div><strong>Data tersimpan</strong><small id="storage-backend">Buku besar operasional</small></div>
+        </div>
+        <a class="sidebar-close" href="#logout" id="sidebar-logout">
+          <span>Akhiri sesi</span>
+          <span aria-hidden="true">Keluar</span>
+        </a>
+        <div class="sidebar-version">Versi 1.0 &middot; IDR &middot; build 3</div>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Buka menu">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h2 id="page-title">Dashboard</h2>
+          <span id="page-subtitle">Ringkasan operasional hari ini</span>
+        </div>
+        <div class="topbar-right">
+          <div class="today-chip" id="today-chip"></div>
+          <div class="user-menu">
+            <button id="user-button" class="user-button" type="button" aria-haspopup="true">
+              <span id="user-avatar" class="avatar">DL</span>
+              <span class="user-meta"><strong id="user-name">-</strong><small id="user-role">-</small></span>
+              <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div id="user-dropdown" class="dropdown hidden">
+              <div class="dropdown-head"><strong id="dropdown-name">-</strong><span id="dropdown-email">-</span></div>
+              <button type="button" id="logout-button">Keluar dari sistem</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="page" class="page" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/api.js?v=3"></script>
+  <script src="js/ui.js?v=3"></script>
+  <script src="js/core.js?v=3"></script>
+  <script src="js/pages/dashboard.js?v=4"></script>
+  <script src="js/pages/rooms.js?v=3"></script>
+  <script src="js/pages/tenants.js?v=3"></script>
+  <script src="js/pages/reservations.js?v=3"></script>
+  <script src="js/pages/billing.js?v=3"></script>
+  <script src="js/pages/payments.js?v=3"></script>
+  <script src="js/pages/services.js?v=3"></script>
+  <script src="js/pages/expenses.js?v=3"></script>
+  <script src="js/pages/finance.js?v=3"></script>
+  <script src="js/pages/staff.js?v=3"></script>
+  <script src="js/pages/reports.js?v=3"></script>
+  <script src="js/pages/settings.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>

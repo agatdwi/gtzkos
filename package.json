@@ -1,0 +1,28 @@
+{
+  "name": "sistem-operasional-kos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "gtz kost - sistem operasional kos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/export-gas.test.js && node tests/settings-boolean.test.js && node tests/acceptance.test.js",
+    "test:pg": "node tests/pg-store.test.js && node tests/pg-http.test.js",
+    "build:gas": "node scripts/build-gas.js",
+    "import:supabase": "node scripts/import-supabase.js",
+    "check:supabase": "node scripts/check-supabase.js",
+    "export:supabase": "node scripts/export-supabase.js",
+    "export:gas": "node scripts/export-gas.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.10",
+    "@electric-sql/pglite-socket": "^0.2.13"
+  }
+}
